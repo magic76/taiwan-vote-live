@@ -50,7 +50,7 @@ render=function(){
    const id=Number(row.dataset.candidateNo),bar=row.querySelector(".bar i"),key=selected+":"+id,oldWidth=previousBars.get(key),width=bar?.style.width;
    if(bar&&oldWidth&&oldWidth!==width&&!changedSelection&&!changedReplay&&!reduce.matches&&bar.animate)bar.animate([{width:oldWidth},{width}],{duration:500,easing:"ease-out"});
    if(width)previousBars.set(key,width);
-   const delta=effect&&effect.expires>now?effect.deltas.get(id):null;
+   const delta=effect&&effect.expires>now?effect.deltas.get(id):null;row.querySelector(".vote-delta")?.remove();
    if(delta&&!changedReplay){const n=el("span",(delta>0?"+":"−")+nf.format(Math.abs(delta)),"vote-delta");n.title="與前次有效票數差異";row.querySelector(".votes").append(n);pulse(row,"fx-updated");setTimeout(()=>n.remove(),Math.max(0,effect.expires-Date.now()))}
  }
  for(const [c,v] of effects)if(v.expires<=now)effects.delete(c);
